@@ -24,6 +24,7 @@ classifiers = [
 dependencies = [
     "attrs",
     "httpx",
+    "markdown-it-py",
     ]
 
 [project.scripts]

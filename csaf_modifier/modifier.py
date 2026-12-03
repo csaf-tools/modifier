@@ -288,3 +288,14 @@ def describe_changes(args: Namespace) -> list:
             f"{len(references)} reference{'s' if len(references) > 1 else ''} added")
 
     return changes
+
+
+def describe_html_sanitizing(csaf_doc: dict, changed: list) -> dict:
+    """
+    Append an HTML sanitizing summary to the revision history
+    """
+    if not changed:
+        return csaf_doc
+    entry = csaf_doc["document"]["tracking"]["revision_history"][-1]
+    entry["summary"] += ", HTML wrapped in code in " + ", ".join(changed)
+    return csaf_doc
