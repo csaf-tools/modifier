@@ -25,6 +25,7 @@ CSAF modifier according to the CSAF 2.0 specification: https://docs.oasis-open.o
     - adds a reference to the original CSAF document as the first reference
     - converts the original self-reference into an external one
     - adds a new self-reference for the modified document
+    - wraps fields containing HTML into Markdown code
     - adds a revision history entry describing the applied changes, for example:
 - Validates the conformity of the resulting modified CSAF document
 - Writes the result to the output file or stdout
@@ -142,6 +143,17 @@ Repeatable: each occurrence of `--reference-url` starts a new reference and requ
 | `--reference-url` | URL | Yes | Add an additional entry to `document.references` with this URL |
 | `--reference-summary` | Text | Yes | Summary for the reference at the same position as `--reference-url` |
 | `--reference-category` | one of 'external', 'self' | No, default: `external` | Category for the reference at the same position as `--reference-url` |
+
+### HTML sanitation
+
+Needs no configuration and runs always.
+
+CSAF 2.0 specification section 8 says CSAF producers should not emit HTML, and HTML they include must be put into Markdown code.
+A field of the resulting document containing raw HTML is wrapped as a whole into Markdown inline code, for example `` `See <b>x</b>` ``.
+If inline code cannot hold the field, e.g. because it has several paragraphs or a list, it is wrapped into a fenced code block instead.
+Fields without raw HTML are left unchanged, including HTML inside code spans and code blocks and links like `<https://example.com>`.
+
+The revision history entry contains a list of changed fields.
 
 
 ## License

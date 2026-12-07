@@ -14,9 +14,11 @@ from .modifier import (
     apply_notes,
     apply_publisher,
     apply_references,
+    describe_html_sanitizing,
     NOTE_CATEGORIES,
     REFERENCE_CATEGORIES,
 )
+from .sanitize import apply_html_sanitizing
 
 logging.basicConfig(level=logging.INFO,
                     format='%(asctime)s - %(module)s - %(levelname)s - %(message)s')
@@ -137,6 +139,8 @@ def main():
         new_csaf_doc = apply_notes(new_csaf_doc, args)
         new_csaf_doc = apply_references(new_csaf_doc, args)
         new_csaf_doc = apply_legal_disclaimer(new_csaf_doc, args)
+        new_csaf_doc, sanitized = apply_html_sanitizing(new_csaf_doc)
+        new_csaf_doc = describe_html_sanitizing(new_csaf_doc, sanitized)
     except argparse.ArgumentTypeError as exc:
         parser.error(str(exc))
 
